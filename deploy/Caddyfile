@@ -1,0 +1,9 @@
+# Caddyfile for automatic HTTPS
+
+# Replace 'example.com' with your actual domain name
+# example.com {
+#     reverse_proxy traccar:8082
+# }
+
+# For testing on your VPS IP without SSL (if you don't have a domain yet), 
+# you can use just the port or IP. But Caddy shines with domains.

@@ -1,0 +1,52 @@
+services:
+  traccar:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    container_name: traccar
+    restart: unless-stopped
+    ports:
+      # If using Caddy/Nginx, you can remove "80:8082" and let the proxy handle port 80/443
+      - "8082:8082"
+      - "5000-5150:5000-5150/tcp"
+      - "5000-5150:5000-5150/udp"
+    volumes:
+      - ./logs:/opt/traccar/logs
+      - ./data:/opt/traccar/data
+      - ./conf/traccar.xml:/opt/traccar/conf/traccar.xml:ro
+  # Caddy helps you get HTTPS (SSL) automatically.
+  # UNCOMMENT the service below and the 'caddy_data' volume at the bottom to enable it.
+  # You must also edit the 'Caddyfile' in this folder to set your domain.
+
+  # caddy:
+  #   image: caddy:latest
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./Caddyfile:/etc/caddy/Caddyfile
+  #     - caddy_data:/data
+  #     - caddy_config:/config
+  #   depends_on:
+  #     - traccar
+
+  # Database (Optional - Recommended for Production)
+  # Uncomment to use MySQL instead of the embedded database
+
+  # db:
+  #   image: mysql:8.0
+  #   container_name: traccar-db
+  #   restart: unless-stopped
+  #   environment:
+  #     - MYSQL_DATABASE=traccar
+  #     - MYSQL_USER=traccar
+  #     - MYSQL_PASSWORD=traccar
+  #     - MYSQL_ROOT_PASSWORD=root
+  #   volumes:
+  #     - db-data:/var/lib/mysql
+
+volumes:
+  # caddy_data:
+  # caddy_config:
+  # db-data:
